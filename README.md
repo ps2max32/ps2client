@@ -259,7 +259,8 @@ CI also runs the full Linux protocol suite in isolated network namespaces
 with `sudo unshare --net` on the GitHub-hosted runner. The job covers
 handshakes, host-file transfers, timeouts, disconnects and console packets
 against the native C fake server. On Windows, the native C smoke test runs
-through `make -f Makefile.mingw32 check`. Neither test needs Python.
+through `make -f Makefile.mingw32 check`. Neither test needs Python; only the
+fast path test (`tests/fastserve_test.py`), which the Linux suite runs last, does.
 
 The Linux integration suite can be reproduced on a machine that supports
 network namespaces using:
