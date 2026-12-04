@@ -143,6 +143,8 @@
   fprintf(stderr, "   listen\n");
   fprintf(stderr, "   console  (UDP-only logging without host: service)\n");
   fprintf(stderr, "   ping        verify EE/IOP host: round trip (not ICMP)\n");
+  fprintf(stderr, "   status\n");
+  fprintf(stderr, "   iopthreads  (the IOP's threads: state, wait, where; safe while a program runs)\n");
   fprintf(stderr, "   serve\n");
   fprintf(stderr, "                (files from this directory over mxlink's fast path; -t: for how long)\n\n");
   fprintf(stderr, " Exit status: 0 ok, 64 usage error, 69 ps2link not answering, 74 ps2link closed\n");

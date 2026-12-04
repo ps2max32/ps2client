@@ -218,6 +218,14 @@ Listen to UDP console logs without connecting to the PS2, opening the TCP
 request channel, or serving `host:` file requests. This also works while
 ps2link is temporarily unavailable.
 
+* `iopthreads`
+
+mxlink's IOP threads: each one's state, what it waits for, its priority, and where it is (its
+entry, saved pc and ra, and return addresses found on its stack, as module+offset). mxlink's IOP
+module answers it alone, as the status: safe while a program runs, and while the EE or another
+IOP module hangs. On a ROM whose thread manager cannot list its threads (ROM 2.20) mxlink finds
+them in IOP memory.
+
 * `ping`
 
 Check that ps2link is up: ps2link is asked to dump two registers to a host
