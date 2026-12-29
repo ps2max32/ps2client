@@ -116,6 +116,9 @@ try:
     assert tty(20, b"five\n", 2) == 25, "after a second: skipped, the rest printed"
     # the PS2 says it no longer has what we lack (c): skipped at once
     assert tty(40, b"six\n", 2, 40) == 44, "c past what we have: on from there at once"
+    # an answer only says that the server has the text, it prints it after
+    # that: once it has answered another request, "six" is printed
+    request(s, header(OPEN, 12) + b"none.bin\0", 12)
     print("fastserve: all passed")
 finally:
     server.terminate()
